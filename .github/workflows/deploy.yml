@@ -19,11 +19,16 @@ jobs:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USER }}
           key: ${{ secrets.VPS_SSH_KEY }}
+          # Se entra como root, pero todo (git, npm, build y PM2) corre como el usuario del sitio,
+          # para que la app no tenga permisos de root. Su PM2 lo levanta pm2-altosdesoberanacalafate.service.
+          # Si algo falla, el deploy falla (en rojo) y no se reinicia la app.
           script: |
-            export NVM_DIR="$HOME/.nvm"
-            [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh" 
-            cd /home/altosdesoberanacalafate/htdocs
-            git fetch origin main
-            git reset --hard origin/main
-            npm install
-            npm run build && pm2 restart altosdesoberana || echo "Build failed"
+            set -e
+            sudo -u altosdesoberanacalafate -H env PATH=/opt/node-v20.19.6/bin:/usr/bin:/bin PM2_HOME=/home/altosdesoberanacalafate/.pm2 bash -ec '
+              cd /home/altosdesoberanacalafate/htdocs
+              git fetch origin main
+              git reset --hard origin/main
+              npm install --no-audit --no-fund
+              npm run build
+              pm2 restart altosdesoberana
+            '
