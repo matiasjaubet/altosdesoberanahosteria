@@ -2,7 +2,6 @@
 import { defineConfig, passthroughImageService } from 'astro/config';
 import node from '@astrojs/node';
 import react from '@astrojs/react';
-import tailwind from '@astrojs/tailwind';
 
 import sitemap from '@astrojs/sitemap';
 
@@ -10,7 +9,7 @@ import sitemap from '@astrojs/sitemap';
 export default defineConfig({
   site: 'https://altosdesoberanacalafate.com.ar',
   output: 'server',
-  // Linda 2026-12-07: sin procesar imágenes con sharp (GHSA-26w7-cxv4-gfx2, RCE por AVIF en libheif).
+  // Linda 2026-12-07: sin procesar imágenes con sharp (GHSA-26w7-cxv4-gfx2). Desde 2026-12-09 en Astro 7, que ya lo corrige; se deja igual.
   // El sitio no usa <Image> de astro:assets, así que no cambia nada visible.
   image: { service: passthroughImageService() },
   adapter: node({
@@ -22,9 +21,6 @@ export default defineConfig({
   },
   integrations: [
     react(),
-    tailwind({
-      applyBaseStyles: false,
-    }),
     sitemap(),
   ],
 });
