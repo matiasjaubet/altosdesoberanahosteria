@@ -4,7 +4,7 @@ import HeroSlider from '../components/HeroSlider';
 import homeData from '../content/pages/home.json';
 
 // Fetch Rooms
-const rooms = await Astro.glob('../content/rooms/*.json');
+const rooms = Object.values(import.meta.glob<any>('../content/rooms/*.json', { eager: true }));
 ---
 
 <Layout

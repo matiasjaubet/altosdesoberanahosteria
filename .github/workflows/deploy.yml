@@ -24,7 +24,7 @@ jobs:
           # Si algo falla, el deploy falla (en rojo) y no se reinicia la app.
           script: |
             set -e
-            sudo -u altosdesoberanacalafate -H env PATH=/opt/node-v20.19.6/bin:/usr/bin:/bin PM2_HOME=/home/altosdesoberanacalafate/.pm2 bash -ec '
+            sudo -u altosdesoberanacalafate -H env PATH=/opt/node-v22.23.5/bin:/opt/node-v20.19.6/bin:/usr/bin:/bin PM2_HOME=/home/altosdesoberanacalafate/.pm2 bash -ec '
               cd /home/altosdesoberanacalafate/htdocs
               git fetch origin main
               git reset --hard origin/main
