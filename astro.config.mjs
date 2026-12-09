@@ -7,6 +7,8 @@ import sitemap from '@astrojs/sitemap';
 
 // https://astro.build/config
 export default defineConfig({
+  // Astro 7 usa por defecto reglas de espacios tipo JSX y se come espacios antes de <span>; true = como en Astro 5.
+  compressHTML: true,
   site: 'https://altosdesoberanacalafate.com.ar',
   output: 'server',
   // Linda 2026-12-07: sin procesar imágenes con sharp (GHSA-26w7-cxv4-gfx2). Desde 2026-12-09 en Astro 7, que ya lo corrige; se deja igual.
